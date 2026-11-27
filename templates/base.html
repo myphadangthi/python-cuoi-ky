@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Bài cuối kỳ Python Nâng Cao{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/style.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="/" class="brand">Python Nâng Cao</a>
+      <div class="nav-links">
+        <a href="/" class="{% if active_page == 'home' %}active{% endif %}">Trang chủ</a>
+        <a href="/du-an-1" class="{% if active_page == 'page1' %}active{% endif %}">Dự án 1</a>
+        <a href="/du-an-2" class="{% if active_page == 'page2' %}active{% endif %}">Dự án 2</a>
+        <a href="/du-an-3" class="{% if active_page == 'page3' %}active{% endif %}">Dự án 3</a>
+        <a href="/du-an-4" class="{% if active_page == 'page4' %}active{% endif %}">Dự án 4</a>
+      </div>
+    </div>
+  </nav>
+
+  {% block content %}{% endblock %}
+</body>
+</html>

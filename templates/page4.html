@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% block title %}Dự án 4 - Phân tích GDP và Lạm phát Việt Nam{% endblock %}
+
+{% block content %}
+<header class="hero">
+  <div class="container">
+    <p class="eyebrow">DỰ ÁN 4 • TRỰC QUAN HÓA VÀ PHÂN TÍCH DỮ LIỆU VĨ MÔ</p>
+    <h1>Lạm phát và Tăng trưởng GDP Việt Nam (1996–2024)</h1>
+    <p>Phân tích chuỗi thời gian, tương quan tuyến tính và so sánh biến động kinh tế qua các giai đoạn bằng Pandas và Seaborn.</p>
+  </div>
+</header>
+
+<main class="container page-body">
+  <!-- KPI nổi bật -->
+  <section class="kpi-grid">
+    <article class="kpi-item">
+      <b>29 năm</b>
+      <span>Giai đoạn dữ liệu đầy đủ (1996–2024)</span>
+    </article>
+    <article class="kpi-item">
+      <b>6.43%</b>
+      <span>Tăng trưởng GDP trung bình / năm</span>
+    </article>
+    <article class="kpi-item">
+      <b>5.61%</b>
+      <span>Tỉ lệ lạm phát trung bình / năm</span>
+    </article>
+    <article class="kpi-item">
+      <b>r = {{ corr }}</b>
+      <span>Hệ số tương quan tuyến tính</span>
+    </article>
+  </section>
+
+  <!-- Biểu đồ 1: Xu hướng theo năm -->
+  <section class="card">
+    <h2>1. Xu hướng lạm phát và tăng trưởng GDP qua các năm (1996–2024)</h2>
+    <img class="chart-img" src="{{ url_for('static', path='/images/hinh1_xu_huong.png') }}" alt="Xu hướng lạm phát và GDP">
+    <div class="result-box">
+      <p><strong>Nhận xét:</strong> Tăng trưởng GDP của Việt Nam duy trì khá ổn định quanh mức 5–8%/năm, chỉ giảm sâu xuống mức thấp nhất <strong>2.6% vào năm 2021</strong> do tác động của đại dịch COVID-19. Ngược lại, lạm phát biến động mạnh hơn, từng giảm phát nhẹ năm 2000 (-1.7%) và đạt đỉnh <strong>23.1% vào năm 2008</strong> trước khi được kiểm soát ổn định dưới 4% từ năm 2015 đến nay.</p>
+    </div>
+  </section>
+
+  <!-- Biểu đồ 2 & Biểu đồ 3 -->
+  <section class="grid-2-col">
+    <article class="card">
+      <h2>2. Mối quan hệ tương quan (r = {{ corr }})</h2>
+      <img class="chart-img" src="{{ url_for('static', path='/images/hinh2_quan_he.png') }}" alt="Quan hệ lạm phát và GDP">
+      <div class="result-box">
+        <p>Hệ số tương quan <i>r</i> = -0.02 gần bằng 0 cho thấy trong dài hạn 29 năm, lạm phát và tăng trưởng GDP không có quan hệ tuyến tính đơn thuần; các cú sốc lạm phát cao (2008, 2011) đi kèm với sự suy giảm tốc độ tăng trưởng ngay sau đó.</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <h2>3. Trung bình theo 5 giai đoạn kinh tế</h2>
+      <img class="chart-img" src="{{ url_for('static', path='/images/hinh3_giai_doan.png') }}" alt="Trung bình theo giai đoạn">
+      <div class="result-box">
+        <p>Giai đoạn <strong>2008–2011</strong> ghi nhận lạm phát trung bình cao đột biến (<strong>14.4%</strong>) do khủng hoảng tài chính toàn cầu, kéo tăng trưởng GDP giảm xuống 6.0%. Giai đoạn <strong>2012–2019</strong> kinh tế phục hồi ổn định (GDP 6.6%, lạm phát 4.1%).</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- Bảng thống kê mô tả & Trung bình giai đoạn -->
+  <section class="grid-2-col">
+    <article class="card table-wrap">
+      <h3>Thống kê mô tả (1996–2024)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Chỉ tiêu</th>
+            <th>Tăng trưởng GDP (%)</th>
+            <th>Lạm phát (%)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in desc_rows %}
+          <tr>
+            <td><strong>{{ r.metric }}</strong></td>
+            <td>{{ r.gdp }}</td>
+            <td>{{ r.inf }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </article>
+
+    <article class="card table-wrap">
+      <h3>Trung bình theo từng giai đoạn</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Giai đoạn</th>
+            <th>Tăng trưởng GDP (%)</th>
+            <th>Lạm phát (%)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in period_rows %}
+          <tr>
+            <td><strong>{{ r['Giai đoạn'] }}</strong></td>
+            <td>{{ "%.2f"|format(r['Tăng trưởng GDP (%)']) }}</td>
+            <td>{{ "%.2f"|format(r['Lạm phát (%)']) }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </article>
+  </section>
+
+  <!-- Bảng dữ liệu chi tiết có lọc giai đoạn -->
+  <section class="card">
+    <h2>4. Tra cứu số liệu chi tiết theo giai đoạn</h2>
+    <form method="get" action="/du-an-4" class="filter-bar" style="margin-bottom: 1rem;">
+      <div class="field">
+        <label for="period">Chọn giai đoạn:</label>
+        <select id="period" name="period" onchange="this.form.submit()">
+          <option value="">Tất cả (1996–2024)</option>
+          {% for p in period_labels %}
+          <option value="{{ p }}" {% if p == selected_period %}selected{% endif %}>{{ p }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="filter-actions">
+        <a href="/du-an-4" class="btn btn-secondary">Xem tất cả</a>
+      </div>
+    </form>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Năm</th>
+            <th>Giai đoạn</th>
+            <th>Tăng trưởng GDP (%)</th>
+            <th>Lạm phát (%)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in data_rows %}
+          <tr>
+            <td><strong>{{ row['Năm'] }}</strong></td>
+            <td style="text-align: right;">{{ row['Giai đoạn'] }}</td>
+            <td>{{ "%.2f"|format(row['Tăng trưởng GDP (%)']) }}</td>
+            <td>{{ "%.2f"|format(row['Lạm phát (%)']) }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+{% endblock %}

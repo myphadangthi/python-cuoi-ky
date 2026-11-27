@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Trang chủ - Bài cuối kỳ Python Nâng Cao{% endblock %}
+
+{% block content %}
+<header class="hero">
+  <div class="container">
+    <p class="eyebrow">LẬP TRÌNH PYTHON NÂNG CAO</p>
+    <h1>Tổng hợp 4 dự án cuối kỳ</h1>
+    <p>Ứng dụng web đa trang xây dựng bằng FastAPI, Jinja2 và triển khai trên Render.</p>
+  </div>
+</header>
+
+<main class="container grid-4">
+  <a href="/du-an-1" class="card link-card">
+    <h3>Dự án 1</h3>
+    <p>Mô phỏng chuyển động Brown 3D của các hạt bụi trong hộp đóng kín.</p>
+  </a>
+  <a href="/du-an-2" class="card link-card">
+    <h3>Dự án 2</h3>
+    <p>Bảng điều khiển phân tích biến động giá cổ phiếu abc-26 và đường MA.</p>
+  </a>
+  <a href="/du-an-3" class="card link-card">
+    <h3>Dự án 3</h3>
+    <p>Mô hình hồi quy tuyến tính dự đoán chỉ số BMI và lượng Cholesterol.</p>
+  </a>
+  <a href="/du-an-4" class="card link-card">
+    <h3>Dự án 4</h3>
+    <p>Phân tích và trực quan hóa mối liên hệ giữa Lạm phát và GDP Việt Nam.</p>
+  </a>
+</main>
+{% endblock %}

@@ -1,0 +1,267 @@
+:root {
+  --bg: #f5f4c6;
+  --ink: #100105;
+  --primary: #676a11;
+  --card: #ede971;
+  --radius: 18px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.6;
+}
+
+.container { width: min(1120px, 92%); margin-inline: auto; }
+
+/* Thanh điều hướng các Page */
+.navbar {
+  background: #d4f279;
+  color: rgb(135, 18, 18);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+.nav-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.85rem 0;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.brand {
+  color: rgb(12, 11, 11);
+  font-weight: 800;
+  text-decoration: none;
+  font-size: 1.1rem;
+}
+.nav-links { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.nav-links a {
+  color: #0c0c0c;
+  text-decoration: none;
+  padding: 0.4rem 0.85rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+.nav-links a:hover, .nav-links a.active {
+  background: #b2cc31;
+  color: rgb(19, 18, 18);
+}
+
+/* Header & Grid */
+.hero {
+  padding: 2.5rem 0 2rem;
+  color: rgb(18, 17, 17);
+  background: linear-gradient(135deg, #eaea86, #e6e898);
+}
+.hero h1 { margin: 0.25rem 0; font-size: clamp(1.75rem, 4vw, 2.75rem); }
+.eyebrow { font-weight: 800; letter-spacing: 0.1em; font-size: 0.85rem; margin: 0; }
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+  gap: 1.25rem;
+  padding-block: 1.5rem 3rem;
+  align-items: start;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.25rem;
+  padding-block: 2rem 3rem;
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: 0 12px 35px rgba(15, 42, 70, 0.10);
+}
+
+.link-card {
+  text-decoration: none;
+  color: var(--ink);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.link-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(11, 92, 173, 0.18);
+}
+.link-card h3 { color: var(--primary); margin-top: 0; }
+
+video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  background: #000;
+}
+
+@media (max-width: 760px) {
+  .grid { grid-template-columns: 1fr; }
+  .hero { padding-top: 2rem; }
+}
+/* Bổ sung cho các trang phân tích dữ liệu (Page 2, 3, 4) */
+.page-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding-block: 1.5rem 3rem;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 150px;
+}
+
+.field label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #0b0b0b;
+}
+
+.field input[type="date"],
+.field input[type="number"],
+.field input[type="text"],
+.field select {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #e5ecb1;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  background: #fbfbf6;
+}
+.checkbox-field {
+  justify-content: center;
+  padding-bottom: 0.5rem;
+}
+
+.filter-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn {
+  padding: 0.55rem 1.1rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  display: inline-block;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: rgb(246, 242, 242);
+}
+.btn-primary:hover { background: #08478a; }
+
+.btn-secondary {
+  background: #f0f0eb;
+  color: #160404;
+}
+.btn-secondary:hover { background: #cbd5e1; }
+
+.chart-img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  display: block;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.85rem;
+}
+
+.kpi-item {
+  background: #efe86c;
+  border: 1px solid #88171e;
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+}
+
+.kpi-item b {
+  display: block;
+  font-size: 1.35rem;
+  color: var(--primary);
+}
+
+.kpi-item span {
+  font-size: 0.85rem;
+  color: #511011;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  max-height: 480px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+th, td {
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid #a70d0d;
+  text-align: right;
+  white-space: nowrap;
+}
+
+th:first-child, td:first-child { text-align: left; }
+
+thead th {
+  position: sticky;
+  top: 0;
+  background: #8f923b;
+  z-index: 1;
+}
+/* Bổ sung cho Page 3 (Hồi quy & Widget sức khỏe) */
+.grid-2-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.25rem;
+}
+
+.stack-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.result-box {
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  background: #eae793;
+  border-left: 4px solid var(--primary);
+  border-radius: 8px;
+}
+
+.result-box p { margin: 0.25rem 0; }
+
+.warn-text {
+  color: #b45309;
+  font-size: 0.88rem;
+  margin-top: 0.4rem !important;
+}

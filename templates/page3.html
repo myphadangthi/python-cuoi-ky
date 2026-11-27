@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}Dự án 3 - Hồi quy tuyến tính BMI & Cholesterol{% endblock %}
+
+{% block content %}
+<header class="hero">
+  <div class="container">
+    <p class="eyebrow">DỰ ÁN 3 • HỌC MÁY VÀ HỒI QUY TUYẾN TÍNH</p>
+    <h1>Dự đoán chỉ số BMI và lượng Cholesterol</h1>
+    <p>Phân tích tương quan, huấn luyện 3 mô hình hồi quy tuyến tính (scikit-learn) và ứng dụng dự đoán chỉ số sức khỏe.</p>
+  </div>
+</header>
+
+<main class="container page-body">
+  <!-- Phần 1: 2 Widget dự đoán tương tác -->
+  <section class="grid-2-col">
+    <!-- Widget 1: Tính BMI -->
+    <article class="card">
+      <h2>Widget 1: Tính chỉ số BMI</h2>
+      <form method="get" action="/du-an-3" class="stack-form">
+        <input type="hidden" name="c_height" value="{{ c_height }}">
+        <input type="hidden" name="c_weight" value="{{ c_weight }}">
+        <input type="hidden" name="c_age" value="{{ c_age }}">
+
+        <div class="field">
+          <label for="b_height">Chiều cao (cm):</label>
+          <input type="number" id="b_height" name="b_height" value="{{ b_height }}" min="100" max="220" step="0.5" required>
+        </div>
+        <div class="field">
+          <label for="b_weight">Cân nặng (kg):</label>
+          <input type="number" id="b_weight" name="b_weight" value="{{ b_weight }}" min="30" max="200" step="0.5" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Tính BMI</button>
+      </form>
+
+      <div class="result-box">
+        <p>Chỉ số BMI tính được: <strong>{{ bmi_res.bmi }} kg/m<sup>2</sup></strong> ({{ bmi_res.label }})</p>
+      </div>
+    </article>
+
+    <!-- Widget 2: Dự đoán Cholesterol -->
+    <article class="card">
+      <h2>Widget 2: Dự đoán Cholesterol</h2>
+      <form method="get" action="/du-an-3" class="stack-form">
+        <input type="hidden" name="b_height" value="{{ b_height }}">
+        <input type="hidden" name="b_weight" value="{{ b_weight }}">
+
+        <div class="field">
+          <label for="c_height">Chiều cao (cm):</label>
+          <input type="number" id="c_height" name="c_height" value="{{ c_height }}" min="100" max="220" step="0.5" required>
+        </div>
+        <div class="field">
+          <label for="c_weight">Cân nặng (kg):</label>
+          <input type="number" id="c_weight" name="c_weight" value="{{ c_weight }}" min="30" max="200" step="0.5" required>
+        </div>
+        <div class="field">
+          <label for="c_age">Tuổi:</label>
+          <input type="number" id="c_age" name="c_age" value="{{ c_age }}" min="1" max="100" step="1" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Dự đoán Cholesterol</button>
+      </form>
+
+      <div class="result-box">
+        <p>Chỉ số BMI tính được: <strong>{{ chol_res.bmi }} kg/m<sup>2</sup></strong> ({{ chol_res.bmi_label }})</p>
+        <p>Lượng Cholesterol dự đoán: <strong>{{ chol_res.chol }}</strong></p>
+        {% if chol_res.warning %}
+        <p class="warn-text">{{ chol_res.warning }}</p>
+        {% endif %}
+      </div>
+    </article>
+  </section>
+
+  <!-- Phần 2: Kết quả 3 mô hình hồi quy -->
+  <section class="card">
+    <h2>Tổng hợp 3 mô hình hồi quy tuyến tính</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Mô hình</th>
+            <th style="text-align: left;">Phương trình hồi quy</th>
+            <th>Hệ số xác định (R<sup>2</sup>)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in summaries %}
+          <tr>
+            <td><strong>{{ item.name }}</strong></td>
+            <td style="text-align: left; font-family: monospace;">{{ item.equation }}</td>
+            <td><strong>{{ item.r2 }}</strong></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Phần 3: Trực quan hóa tương quan & 3 mặt hồi quy -->
+  <section class="grid-2-col">
+    <article class="card">
+      <h3>Ma trận tương quan (age, bmi, chol)</h3>
+      <img class="chart-img" src="{{ url_for('static', path='/images/tuong_quan.png') }}" alt="Ma trận tương quan">
+    </article>
+    <article class="card">
+      <h3>Hồi quy đa biến: chol ~ age + bmi</h3>
+      <img class="chart-img" src="{{ url_for('static', path='/images/hoi_quy_age_bmi.png') }}" alt="Hồi quy 3D">
+    </article>
+    <article class="card">
+      <h3>Hồi quy đơn biến: chol ~ age</h3>
+      <img class="chart-img" src="{{ url_for('static', path='/images/hoi_quy_age.png') }}" alt="Hồi quy theo tuổi">
+    </article>
+    <article class="card">
+      <h3>Hồi quy đơn biến: chol ~ bmi</h3>
+      <img class="chart-img" src="{{ url_for('static', path='/images/hoi_quy_bmi.png') }}" alt="Hồi quy theo BMI">
+    </article>
+  </section>
+</main>
+{% endblock %}

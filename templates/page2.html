@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block title %}Dự án 2 - Phân tích biến động giá cổ phiếu {% endblock %}
+
+{% block content %}
+<header class="hero">
+  <div class="container">
+    <p class="eyebrow">DỰ ÁN 2 • PHÂN TÍCH DỮ LIỆU TÀI CHÍNH</p>
+    <h1>Dashboard phân tích giá cổ phiếu </h1>
+    <p>Lọc khoảng thời gian, tùy chỉnh biểu đồ nến / đường giá, đường trung bình động (MA) và thống kê biến động.</p>
+  </div>
+</header>
+
+<main class="container page-body">
+  <!-- Module 1: Bộ lọc và nút điều khiển -->
+  <section class="card">
+    <h2>1. Bộ lọc và tùy chọn hiển thị</h2>
+    <form method="get" action="/du-an-2" class="filter-bar">
+      <div class="field">
+        <label for="start_date">Từ ngày:</label>
+        <input type="date" id="start_date" name="start_date" value="{{ start_date }}" min="{{ min_date }}" max="{{ max_date }}">
+      </div>
+
+      <div class="field">
+        <label for="end_date">Đến ngày:</label>
+        <input type="date" id="end_date" name="end_date" value="{{ end_date }}" min="{{ min_date }}" max="{{ max_date }}">
+      </div>
+
+      <div class="field">
+        <label for="view">Loại biểu đồ:</label>
+        <select id="view" name="view">
+          <option value="Nến" {% if view == 'Nến' %}selected{% endif %}>Biểu đồ Nến</option>
+          <option value="Giá đóng cửa" {% if view == 'Giá đóng cửa' %}selected{% endif %}>Giá đóng cửa</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="ma">Chu kỳ MA (0 = tắt):</label>
+        <input type="number" id="ma" name="ma" value="{{ ma }}" min="0" max="100" step="1">
+      </div>
+
+      <div class="field checkbox-field">
+        <label>
+          <input type="checkbox" name="log_scale" value="true" {% if log_scale %}checked{% endif %}>
+          Thang log
+        </label>
+      </div>
+
+      <div class="filter-actions">
+        <button type="submit" class="btn btn-primary">Cập nhật</button>
+        <a href="/du-an-2" class="btn btn-secondary">Đặt lại</a>
+      </div>
+    </form>
+  </section>
+
+  <!-- Module 2: Biểu đồ biến động -->
+  <section class="card">
+    <h2>2. Biểu đồ biến động giá</h2>
+    <img
+      class="chart-img"
+      src="/charts/stock.png?start_date={{ start_date }}&end_date={{ end_date }}&view={{ view }}&ma={{ ma }}&log_scale={{ log_scale }}"
+      alt="Biểu đồ cổ phiếu abc-26"
+    >
+  </section>
+
+  <!-- Module 3: Thống kê tổng hợp & Bảng số liệu -->
+  <section class="card">
+    <h2>3. Thống kê tổng hợp trong kỳ</h2>
+    <div class="kpi-grid">
+      {% for label, val in stats.items() %}
+      <article class="kpi-item">
+        <b>{{ val }}</b>
+        <span>{{ label }}</span>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="card table-wrap">
+    <h2>Chi tiết giao dịch theo ngày ({{ rows|length }} phiên)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Ngày</th>
+          <th>Mở cửa</th>
+          <th>Phiên 2</th>
+          <th>Phiên 3</th>
+          <th>Phiên 4</th>
+          <th>Phiên 5</th>
+          <th>Phiên 6</th>
+          <th>Đóng cửa</th>
+          <th>Cao nhất</th>
+          <th>Thấp nhất</th>
+          <th>Lợi suất (%)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+        <tr>
+          <td><strong>{{ row['Ngày'] }}</strong></td>
+          <td>{{ "%.2f"|format(row['Mở cửa']) }}</td>
+          <td>{{ "%.2f"|format(row['Phiên 2']) }}</td>
+          <td>{{ "%.2f"|format(row['Phiên 3']) }}</td>
+          <td>{{ "%.2f"|format(row['Phiên 4']) }}</td>
+          <td>{{ "%.2f"|format(row['Phiên 5']) }}</td>
+          <td>{{ "%.2f"|format(row['Phiên 6']) }}</td>
+          <td><strong>{{ "%.2f"|format(row['Đóng cửa']) }}</strong></td>
+          <td>{{ "%.2f"|format(row['Cao nhất']) }}</td>
+          <td>{{ "%.2f"|format(row['Thấp nhất']) }}</td>
+          <td>{{ "%.2f"|format(row['Lợi suất (%)']) if row['Lợi suất (%)'] == row['Lợi suất (%)'] else "NaN" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+</main>
+{% endblock %}

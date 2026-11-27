@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Dự án 1 - Mô phỏng chuyển động Brown{% endblock %}
+
+{% block content %}
+<header class="hero">
+  <div class="container">
+    <p class="eyebrow">DỰ ÁN 1 • MÔ PHỎNG VẬT LÝ VÀ XÁC SUẤT</p>
+    <h1>Chuyển động Brown 3D trong hộp đóng kín</h1>
+    <p>Mô phỏng bước đi ngẫu nhiên (Random Walk) và truy vết quỹ đạo của các hạt bụi trong không gian giới hạn.</p>
+  </div>
+</header>
+
+<main class="container grid">
+  <section class="card video-card">
+    <h2>Video mô phỏng quỹ đạo 3D và hình chiếu</h2>
+    <video controls playsinline preload="metadata" aria-label="Video mô phỏng chuyển động Brown">
+      <source src="{{ url_for('static', path='/video/brownian_motion.mp4') }}" type="video/mp4">
+      Trình duyệt của bạn không hỗ trợ phát video HTML5.
+    </video>
+  </section>
+
+  <aside class="card">
+    <h2>Đặc điểm mô phỏng</h2>
+    <ol>
+      <li><strong>Không gian hộp kín:</strong> Các hạt chuyển động bên trong miền giới hạn [-5, 5]<sup>3</sup>; khi chạm thành hộp sẽ phản xạ/giữ lại để không bay ra ngoài.</li>
+      <li><strong>Truy vết đường đi:</strong> Quỹ đạo của 3 hạt (xanh dương, đỏ, xanh lá) được tô màu chuyển sắc theo thời gian để phân biệt vị trí cũ và mới.</li>
+      <li><strong>Đa góc nhìn:</strong> Hiển thị đồng thời không gian 3D kèm tọa độ (<i>x, y, z</i>) tức thời và 3 mặt phẳng chiếu <i>xy, yz, xz</i>.</li>
+    </ol>
+  </aside>
+</main>
+{% endblock %}
